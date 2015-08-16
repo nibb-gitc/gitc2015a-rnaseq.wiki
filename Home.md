@@ -1,0 +1,57 @@
+URL
+
+# NIBB GI トレーニングコース 2015 秋
+
+基礎生物学研究所 ゲノムインフォマティクス・トレーニングコース2015秋
+
+「RNA-seq解析入門」
+
+[公式HP@基生研](http://www.nibb.ac.jp/training/2015-1st/index.html)
+
+## 宿題
+
+受講生の方は以下の宿題を終わらせてトレーニングコースにのぞんで下さい。
+
+* 
+
+
+## 講義資料 & 演習課題
+
+### 講義資料
+
+講義資料の著作権は基生研に帰属します。無断転載や営利使用を禁止します。引用等のお問い合わせは重信准教授まで (shige@nibb.ac.jp) 。
+
+
+### 練習問題
+
+* 
+
+
+### 実戦演習
+
+* 
+
+
+
+ 
+## Web links
+
+NGS Informatics
+
+* [samtools] (http://samtools.sourceforge.net/)
+
+MacOSX
+
+* ...
+
+## 参考図書
+
+自習による発展学習の参考に。
+
+coming soon
+
+## FAQ
+
+
+## その他
+* Tips集
