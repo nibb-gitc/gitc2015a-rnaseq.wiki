@@ -10,15 +10,19 @@
 
 受講生の方は以下の宿題を終わらせてトレーニングコースにのぞんで下さい。
 
-* [[宿題|homework]] (updated Aug 16, 2015)
+* [[宿題|homework]] (updated Aug 26, 2015)
 
 
 ## 講義資料 & 演習課題
 
 ### 講義資料
 
-講義資料の著作権は基生研に帰属します。無断転載や営利使用を禁止します。引用等のお問い合わせは重信准教授まで (shige@nibb.ac.jp) 。
+宿題のために以下の２つの講義資料をコースに先んじて公開します。
 
+* [UNIX入門](https://github.com/nibb-gitc/gitc2015a-rnaseq/blob/master/textbook/201509_GITC_UNIX.pdf)
+* [R入門](https://github.com/nibb-gitc/gitc2015a-rnaseq/blob/master/textbook/Rnyumon.pdf)
+
+講義資料の著作権は基生研に帰属します。無断転載や営利使用を禁止します。引用等のお問い合わせは重信准教授まで (shige@nibb.ac.jp) 
 
 ### 練習問題
 
