@@ -18,6 +18,8 @@ FASTQフォーマットは、次世代シーケンサーの出力するシーケ
 
 コースではR初心者向けの講義を行います。Rについての前提知識は不要ですが、以下のように少し慣れた上で参加して下さい。
 
+
+
 ### 1. （まだの方は）あなたのマシンにRをインストールして下さい。_
 
 http://www.r-project.org/
@@ -60,8 +62,7 @@ http://www.r-project.org/
 
 トレーニングコースでのほとんどの操作はUNIXのコマンドラインで行います。UNIXのコマンドラインに慣れていない受講生は、テキストの以下の部分に目を通し、基本的なコマンドは把握しておいて下さい。Macの場合は「ターミナル」を使います。
 
-* [UNIX入門](https://github.com/nibb-gitc/gitc2015a-rnaseq/blob/master/textbook/201509_GITC_UNIX.pdf)
-* [R入門](https://github.com/nibb-gitc/gitc2015a-rnaseq/blob/master/textbook/Rnyumon.pdf)
+* [UNIX入門（コーステキスト）](https://github.com/nibb-gitc/gitc2015a-rnaseq/blob/master/textbook/201509_GITC_UNIX.pdf)
 
 1. 上のテキストのp1-p8 に目を通す。
 2. UNIXの階層型ディレクトリの構造を理解する。（テキスト p5-8　に該当）
