@@ -1,12 +1,12 @@
-====== ex6: clustering ======
+# ex6: clustering
 
-===== ex6-1 =====
+## ex6-1
 
 
 データセットSato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_small.txt(61遺伝子x8遺伝子型）を使って、ユークリッド距離を使った場合とコサイン係数を使った距離でクラスタリングした時の違いを調べなさい。このデータはシロイヌナズナ変異体にバクテリアを感染させた際の発現プロファイルを取り、野生型との比（log2)をとったものである。なお、コサイン係数での距離、クラスタリングは下記のカスタム関数を用いてよい。また、heatmapおよびheatmap.2(gplotsライブラリー）では引数にRowv=as.dendrogram(“行のクラスタリング結果”), Colv=as.dendrogram(“列のクラスタリング結果”)と指定することで任意のクラスタリング結果でヒートマップを描くことができる。
 
 [R]
-<code>
+```
 inputMatrix<- read.delim("~/data/MS/Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_small.txt", 
                          header=TRUE, row.name=1)
 
@@ -68,28 +68,28 @@ heatmap.2(as.matrix(inputMatrix), Rowv=as.dendrogram(rowClusters), Colv=as.dendr
   cexRow=(0.2 + 1/log10(nrow(inputMatrix)))/3*2,
   RowSideColors=ifelse(rownames(inputMatrix)=="At2g14610", "magenta", "grey"))
 
-</code>
+```
 
-===== ex6-2 =====
+## ex6-2
 
 
 coi1, dde2, jar1, jin1はジャスモン酸シグナル伝達経路、ein2-1, ein3はエチレンシグナル伝達経路、npr1-1, sid2-2はサリチル酸シグナル伝達経路に関わる遺伝子の変異体である。これらの変異体遺伝子発現プロファイルをk-means法を使って解析し、どのようなクラスター数の妥当性を考察せよ。kの数は3から始めなさい。同じ処理
 
 例　 
-<code>
+```
 kmeans(t(inputMatrix), centers=3)$cluster
-</code>
+```
 
 を繰り返し、結果の安定性やクラスタリングのされ方を指標に結果を評価しなさい。
 
 ヒント: centers引数、iter.max引数を調整することにより、結果が変化します。
 
-===== ex6-3 =====
+## ex6-3
 
 
 At2g14610(PR-1)の主成分得点、npr1-1, sid2-2の負荷量などサリチル酸シグナル伝達経路に注目して主成分分析の結果を評価しなさい。
 
-<code>
+```
 pca <- function(dat)                    # データ行列
 {
     if (is.null(rownames(dat))) rownames(dat) <- paste("#", 1:nrow(dat), sep="")
@@ -226,9 +226,9 @@ for (kPC1 in 1:(ncol(inputMatrix)-1)){
                  markers=c("npr1.1", "sid2.2"))
     }
 }
-</code>
+```
 
-===== ex6-4 =====
+## ex6-4
 
 
 Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_full.txt（484遺伝子x22遺伝子型の実データセット）を使って同じ解析をし、より複雑なデータセットを使った場合のクラスタリング結果の違いを検討しなさい。

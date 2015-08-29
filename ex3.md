@@ -1,15 +1,15 @@
-====== ex3: Count data import and scatter plot ======
+# ex3: Count data import and scatter plot
 
 ''arab2.txt''は、6 libraries (2 groups x 3 biological replicates) のシロイヌナズナRNA-seqのデータである。すでにマッピング済みで遺伝子毎のリードカウントがタブ区切りテキストとして提供されている。このexerciseでは、テーブルの中身を確認する基本テクニックを練習する。
 
-===== Data =====
+## Data
 
 (~/data/SS/以下にある）
 
-  * arab2.txt : count table
+* arab2.txt : count table
 
 
-=====  Inspect table with MS Excel =====
+## Inspect table with MS Excel
 
 １）表計算ソフトMS Excelを使って ''arab2.txt'' の中身を確認しよう。
 
@@ -19,13 +19,13 @@
 
 コメント：ノーマライズなどを施していない生データでもこれだけ豊富な情報が得られることを認識して欲しい。
 
-===== Inspect table with R =====
+## Inspect table with R
 
 こんどはRでテーブルの確認とscatter plotを書いてみよう。
 
-==== Data import ====
+### Data import
 
-<code>
+```
 > dat <- read.delim("arab2.txt", row.names=1, head=T)  # read tab-delimited text
 > head(dat)
           m1 m2 m3 h1 h2 h3
@@ -35,30 +35,30 @@ AT1G01030 16 24 26 27 35 20
 AT1G01040 72 43 64 66 25 90
 AT1G01050 49 78 90 67 45 60
 AT1G01060  0 15  2  0 21  8
-</code>
+```
 
-==== Inspect table ====
+### Inspect table
 
-<code>
+```
 > dim(dat)
 [1] 26221     6
-</code>
+```
 
 Q1：dimコマンドは何をするものですか？
 
 Q2：また、その結果得られた、26221 と 6　は何を意味しますか？
 
-==== Inspect data by column ====
+### Inspect data by column
 
 それぞれのライブラリの、リードカウント合計は重要な基礎情報である。計算してみよう。
 
 Q3: それぞれのライブラリのリードカウント合計を求めなさい。
 
 例としてm1カラムの合計を計算する。
-<code>
+```
 > sum(dat$m1)  
 [1] 1902032
-</code>
+```
 
 他のカラムも合計を計算しよう。また、これらは基礎情報として重要なので記録しておこう。
 
@@ -66,7 +66,7 @@ Q4 (やや難): 約2万5千遺伝子にはカウント０のものから非常�
 
 m1 as an example:
 
-<code>
+```
 > dim(dat)
 [1] 26221     6
 > sum(dat$m1)
@@ -81,26 +81,26 @@ m1 as an example:
 [1] 72.5385
 > median(dat$m1)
 [1] 9
-</code>
+```
 
 コメント：ただ計算するだけでなく、これらの基礎統計量を見て、カウントデータの分布にどのような特徴があるか考えることが大切です。
 
-<code>
+```
 > hist(dat$m1)
-</code>
+```
 しかし、あんまり特徴がつかめないので、、、
-<code>
+```
 > hist(log10(dat$m1 + 1), breaks="Scott")
-</code>
+```
 
 {{:git2013sopen:120318-quartz1.png?200|}}
-==== Scatter plot ====
+### Scatter plot
 
 Q5: m1 vs m2 をscatter plotで比較しよう。
 
-<code>
+```
 > plot(dat$m1 + 1, dat$m2 + 1, log="xy")
-</code>
+```
 
 それぞれ+1しているのは、log0は計算できないため。+1して下駄を履かせている。
 
