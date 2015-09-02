@@ -209,10 +209,14 @@ plot.pca <- function(obj,               # pca が返すオブジェクト
 }
 ```
 #### 2. 主成分分析を実行する。
+
 ``` R
 PCAresults <- pca(inputMatrix)
 ```
+
 #### 3. 結果を主成分得点、因子負荷量を用いて評価しなさい。
+
+``` R
 # 主成分得点（scores）から評価
 par(mfrow=c(4,7))
 for (kPC1 in 1:(ncol(inputMatrix)-1)){
@@ -245,6 +249,5 @@ kmeans(t(inputMatrix), centers=3)$cluster
 
 
 ## ex6-4
-
 
 Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_full.txt（484遺伝子x22遺伝子型の実データセット）を使って同じ解析をし、より複雑なデータセットを使った場合のクラスタリング結果の違いを検討しなさい。
