@@ -60,49 +60,30 @@ cosine.table <- function(x) {
         return(distanceTable)
 }
 ```
-```R
-# コサイン係数の距離行列
-# cosineDistanceTable <- as.dist(cosine.table(as.matrix((dat1))))
 
+3. 上記関数とas.dist関数を使ってコサイン係数の距離行列を求め、hclust関数でクラスタリングを実行する。
+```R
 # 行のクラスタリング
 rowClusters <- hclust(as.dist(cosine.table(as.matrix((t(inputMatrix))))))
 # 列のクラスタリング
 colClusters <- hclust(as.dist(cosine.table(as.matrix((inputMatrix)))))
-
+```
+4. ヒートマップを描く。Rowv, Colv引数にはas.dendrogram関数を介して上記クラスタリング結果を渡す。
+``` R
 heatmap.2(as.matrix(inputMatrix), Rowv=as.dendrogram(rowClusters), Colv=as.dendrogram(colClusters), scale="none", trace="none", sepcolor="black", colsep=0:ncol(inputMatrix), rowsep=0:nrow(inputMatrix), sepwidth=c(0.01, 0.01), density.info="none", col=heatmapColors, cexRow=(0.2 + 1/log10(nrow(inputMatrix)))/3*2, RowSideColors=ifelse(rownames(inputMatrix)=="At2g14610", "magenta", "grey"))
-
-
+```
+5. ユークリッド距離、コサイン係数を使ったクラスタリング結果の違いをdendextendパッケージに含まれる関数を使って可視化する。
+``` R
 rowClusters1 <- as.dendrogram(hclust(as.dist(dist(as.matrix((inputMatrix))))))
 rowClusters2 <- as.dendrogram(hclust(as.dist(cosine.table(as.matrix(t(inputMatrix))))))
 rowDendrogramList <- dendlist(rowClusters1, rowClusters2)
 png("tanglegram_row.png", width=480*4, height=480*2, res=200)
 tanglegram(rowDendrogramList, common_subtrees_color_branches = TRUE, columns_width= c(10,3,10), lab.cex=0.6, lwd=2, main_left="Euclidian", main_right="Cosine")
 dev.off()
-
-
-colClusters1 <- as.dendrogram(hclust(as.dist(dist(as.matrix(t(inputMatrix))))))
-colClusters2 <- as.dendrogram(hclust(as.dist(cosine.table(as.matrix((inputMatrix))))))
-columnDendrogramList <- dendlist(colClusters1, colClusters2)
-tanglegram(columnDendrogramList, common_subtrees_color_branches = TRUE)
-
 ```
+
 
 ## ex6-2
-
-
-coi1, dde2, jar1, jin1はジャスモン酸シグナル伝達経路、ein2-1, ein3はエチレンシグナル伝達経路、npr1-1, sid2-2はサリチル酸シグナル伝達経路に関わる遺伝子の変異体である。これらの変異体遺伝子発現プロファイルをk-means法を使って解析し、どのようなクラスター数の妥当性を考察せよ。kの数は3から始めなさい。同じ処理
-
-例　 
-```R
-kmeans(t(inputMatrix), centers=3)$cluster
-```
-
-を繰り返し、結果の安定性やクラスタリングのされ方を指標に結果を評価しなさい。
-
-ヒント: centers引数、iter.max引数を調整することにより、結果が変化します。
-
-## ex6-3
-
 
 At2g14610(PR-1)の主成分得点、npr1-1, sid2-2の負荷量などサリチル酸シグナル伝達経路に注目して主成分分析の結果を評価しなさい。
 
@@ -244,6 +225,19 @@ for (kPC1 in 1:(ncol(inputMatrix)-1)){
     }
 }
 ```
+
+## ex6-3（発展問題: k-means法はトレーニングコースでは解説していません）
+coi1, dde2, jar1, jin1はジャスモン酸シグナル伝達経路、ein2-1, ein3はエチレンシグナル伝達経路、npr1-1, sid2-2はサリチル酸シグナル伝達経路に関わる遺伝子の変異体である。k-means法はデータをいくつのクラスターに分ければよいか見当が付いている場合によいクラスリング方法である。これらの変異体遺伝子発現プロファイルをk-means法を使って解析し、クラスター数の妥当性を考察せよ。kの数は3から始めなさい。同じ処理
+
+例　 
+```R
+kmeans(t(inputMatrix), centers=3)$cluster
+```
+
+を繰り返し、結果の安定性やクラスタリングのされ方を指標に結果を評価しなさい。
+
+ヒント: centers引数、iter.max引数を調整することにより、結果が変化します。
+
 
 ## ex6-4
 
