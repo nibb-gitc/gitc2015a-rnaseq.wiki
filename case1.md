@@ -120,18 +120,13 @@ $ samtools index accepted_hits.sorted.bam
 
 4. 第４染色体の適当な場所を指定し、適当にズームアップする。
 
-{{:git2014sopen:ws_2012_000661.png?400|}}
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/ws_2012_000661.png" width="320">
 
 X:1.14kb 近辺
 
 ### Statistics
 
-(やや難)
-
-samtools を駆使してマップ率（インプットのリードの何％がリファレンスにマップされたか）を算出しよう。
-
-
-
+マップ率（インプットのリードの何％がリファレンスにマップされたか）を調べよう。
 
 
 ## Run cufflinks
@@ -207,9 +202,9 @@ Excelのソート機能、フィルター機能を活用しよう。
 
 ### Q: How many genes are differentially expressed?
 
-{{:git2014sopen:ws_2012_000662.png?400|}}
-### Q: Scatter plot やMA plotを書いてみよう
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/ws_2012_000662.png" width="320">
 
+### Q: Scatter plot やMA plotを書いてみよう
 
 
 ## Links
