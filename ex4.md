@@ -23,7 +23,7 @@ plot(A, M)
 
 エラー対応と少し見栄えを良くするために、スクリプトを修正。
 
-```
+```R
 M <- log2(dat$m2 + 1) - log2(dat$m1 + 1)
 A <- 1/2 * (log2(dat$m2 + 1) + log2(dat$m1 + 1))
 plot(A, M, pch=16, cex=0.4, ylim=c(-8,8))
@@ -39,3 +39,4 @@ abline(h=log2(2), col="red", lty=2)
 abline(h=log2(1/2), col="red", lty=2)
 abline(h=0, col="blue", lty=2)
 ```
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/150905-maplot.jpg" width="400">
