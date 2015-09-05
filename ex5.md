@@ -155,5 +155,5 @@ dumpしたタブ区切りテキストをMS Excelで読み込んで、フィル�
 ### Links
 
 * http://www.bioconductor.org/packages/release/bioc/html/edgeR.html | edgeR
-* [[http://www.bioconductor.org/packages/release/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf| edgeR User's Guide]]
+* http://www.bioconductor.org/packages/release/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf | edgeR User's Guide
 
