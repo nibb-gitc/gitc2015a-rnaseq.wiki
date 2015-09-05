@@ -22,6 +22,11 @@
 * [UNIX入門](https://github.com/nibb-gitc/gitc2015a-rnaseq/blob/master/textbook/201509_GITC_UNIX.pdf)
 * [R入門](https://github.com/nibb-gitc/gitc2015a-rnaseq/blob/master/textbook/Rnyumon.pdf)
 
+以下の２つの補足資料は宿題を行う際に参考になるでしょう。
+
+* [UNIXコマンド早見表](https://github.com/nibb-gitc/gitc2015a-rnaseq/blob/master/textbook/UNIXcommand_quick_reference.pdf)
+* [Mac UNIX環境構築ガイド](https://github.com/nibb-gitc/gitc2015a-rnaseq/blob/master/textbook/gitc201502_unix_mac.pdf)
+
 講義資料の著作権は基生研に帰属します。無断転載や営利使用を禁止します。引用等のお問い合わせは重信准教授まで (shige@nibb.ac.jp) 
 
 ### 練習問題
