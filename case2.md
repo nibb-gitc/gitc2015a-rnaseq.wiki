@@ -1,4 +1,4 @@
-====== Transcript-based RNA-seq pipeline ======
+# Transcript-based RNA-seq pipeline
 
 
 de novo assembly and differential expression analysis
@@ -7,7 +7,7 @@ updated: September 12, 2014
 
 Copyright: Shuji Shigenobu <shige@nibb.ac.jp> (NIBB)
 
-===== Pipeline overview =====
+## Pipeline overview
 
 transcript base のRNA-seq解析の基本的なパイプラインを学ぶ。イルミナMiSeqのショートリードを用いて、de novo RNA-seq アセンブリと得られたコンティグの簡易アノテーション、発現量推定と発現比較解析までのプロトコルを具体的なスクリプトやコマンドを追って説明する。
 
@@ -15,7 +15,7 @@ transcript base のRNA-seq解析の基本的なパイプラインを学ぶ。イ
 
 モデル植物シロイヌナズナはゲノムシーケンスは既知だが、ここではあえてゲノム情報は使わず、de novo RNA-seqのアプローチで解析する。
 
-<code>
+```
 [Strategy]
 1. de novo assembly to build transcriptome reference
    tool: Trinity
@@ -31,19 +31,19 @@ transcript base のRNA-seq解析の基本的なパイプラインを学ぶ。イ
 
 5. annotation of reference sequences
    tool: blastx
-</code>
+```
 
-===== Setup =====
+## Setup
 
-==== Software ====
+### Software
 
 本解析に必要なソフトウェアは以下の通り。すべて演習用のMacにインストール済み。
 
-  * bowtie2, eXpress, edgeR, MS Excel, NCBI BLAST
+* bowtie2, eXpress, edgeR, MS Excel, NCBI BLAST
 
-==== Data set ====
+### Data set
 
-<code>
+```
 ~/data/EX/practice2/
 |-- Data
 |   |-- Trinity.fasta
@@ -60,123 +60,123 @@ transcript base のRNA-seq解析の基本的なパイプラインを学ぶ。イ
 |-- Scripts
 |   |-- compile_results.rb
 |   `-- merge_express_results.rb
-</code>
+```
 
 
-===== de novo RNA-seq assembly using Trinity =====
+## de novo RNA-seq assembly using Trinity
 
 
 Trinity でRNA-seq readsをde novo assembling.
 
 (注：TrinityはLinux上でしか稼働しないので、本講習ではskipする。)
 
-==== Input readsの準備 ====
+### Input readsの準備
 
-<code>
+```
 $cat *.fastq > left_all.fq
-</code>
+```
 
 Run Trinity
 (example)
-<code>
+```
 $ ulimit -s unlimited
 $TRINITY_BASE/Trinity.pl  --JM  10G --seqType fq --single left_all.fq --CPU 8
-</code>
+```
 Result: ''Trinity.fasta''
 
-==== Quality assessment ====
+### Quality assessment
 
 Trinityソフトウェアに含まれる　`TrinityStats.pl` でassembly statisticsをチェック。
 
-<code>
+```
 $TRINITY_HOME/util/TrinityStats.pl Trinity.fasta
-</code>
+```
 
-===== Mapping Illumina Reads to Trinity contigs using bowtie2 =====
+## Mapping Illumina Reads to Trinity contigs using bowtie2
 
 bowtie2 を使ってリードをTrinity.fasta にマッピングする。
 
-==== Build bowtie2 index ====
+### Build bowtie2 index
 
 まず、reference (Trinity.fasta) をindexing。この作業は一度やればよい。
 
-<code>
+```
 $ bowtie2-build Trinity.fasta Trinity.fasta
-</code>
+```
 
-==== Mapping ====
+### Mapping
 
 
-<code>
+```
 $ bowtie2 -x Trinity.fasta -U IlluminaReads/D1_R1.fastq -p 8 -a -S D1.sam
-</code>
+```
 
 bowtie2の実行が終わると、mapping rateなどのサマリーが表示されるので保存しておくとよいだろう。
 
 (例)
-<code>
+```
 382799 reads; of these:
   382799 (100.00%) were unpaired; of these:
     21064 (5.50%) aligned 0 times
     322103 (84.14%) aligned exactly 1 time
     39632 (10.35%) aligned >1 times
 94.50% overall alignment rate
-</code>
+```
 
 D1_R1.fastq D2_R1.fastq D3_R1.fastq L1_R1.fastq L2_R1.fastq L3_R1.fastq ６つのシーケンスファイルすべてについて、同様にマッピングを行なう。
 
-<code>
+```
 $ bowtie2 -x Trinity.fasta -U IlluminaReads/D2_R1.fastq -p 8 -a -S D2.sam
 $ bowtie2 -x Trinity.fasta -U IlluminaReads/D3_R1.fastq -p 8 -a -S D3.sam
 $ bowtie2 -x Trinity.fasta -U IlluminaReads/L1_R1.fastq -p 8 -a -S L1.sam
 $ bowtie2 -x Trinity.fasta -U IlluminaReads/L2_R1.fastq -p 8 -a -S L2.sam
 $ bowtie2 -x Trinity.fasta -U IlluminaReads/L3_R1.fastq -p 8 -a -S L3.sam
-</code>
+```
 samファイルの中身を確認する。
 
-===== Abundance estimation using eXpress =====
+## Abundance estimation using eXpress
 
 
 eXpress はSAM/BAM fileを読み込んで、コンティグごとにリードをカウントする。multiple mapなどのマッピング結果のあいまいさを考慮して、真のカウントをEMアルゴリズムで推定する。
 
-<code>
+```
 $ express -o L1 Trinity.fasta L1.sam
-</code>
+```
 L1.sam　の解析結果が、L1 ディレクトリ以下に保存される。`results.xprs` にカウント推定結果が出力されている。 
 
 多の5つのサンプルも同様に処理。
 
-<code>
+```
 $ express -o L2 Trinity.fasta L2.sam
 $ express -o L3 Trinity.fasta L3.sam
 $ express -o D1 Trinity.fasta D1.sam
 $ express -o D2 Trinity.fasta D2.sam
 $ express -o D3 Trinity.fasta D3.sam
-</code>
+```
 
 ''results.xprs'' の中身を確認する。
 
-====== Differential expression analysis using edgeR ======
+# Differential expression analysis using edgeR
 
-===== Prepare count matrix =====
+## Prepare count matrix
 
 このあとの解析がしやすいように、サンプルごとに別のファイルに記録されているeXpressのカウントデータを、ひとつのファイルにまとめる。edgeRは、FPKMでなくカウントデータを入力としなければいけない。各、results.xprsファイルの、est_counts カラムを抜き出す。この作業にはやや煩雑なテキストデータ処理を要するので、筆者が用意したRubyスクリプト`merge_express_results.rb`を使って欲しい。
 
-<code>
+```
 (使い方)
 $ruby merge_express_result.rb dir1 dir2 dir3 ...
 
 (例)
 $ruby merge_express_result.rb D1 D2 D3 L1 L2 L3 > eXpress_est_count_merged.txt
-</code>
+```
 
-===== Scatter plot =====
+## Scatter plot
 
 複雑な統計計算で発現変動解析をあれこれ行なう前に、scatter plotを描くなどの、簡単なデータチェックをしておく。
 
 以下、R環境で。
 
-<code>
+```
 > dat <- read.delim("eXpress_est_count_merged.txt", comment.char="#", row.name=1)
 
 (example of scatter plot)
@@ -189,11 +189,11 @@ $ruby merge_express_result.rb D1 D2 D3 L1 L2 L3 > eXpress_est_count_merged.txt
 > par(mfrow=c(1,2))
 > plot(dat$D1 + 1, dat$D2+1, log="xy")
 > plot(dat$D1 + 1, dat$L1+1, log="xy")
-</code>
+```
 
-===== edgeR: data import =====
+## edgeR: data import
 
-<code>
+```
 > library(edgeR)
 
 > category <- c("D", "D", "D", "L", "L", "L")
@@ -210,20 +210,20 @@ D3     D   410178    0.8524095
 L1     L   455588    0.9706589
 L2     L   378548    1.0408683
 L3     L   349357    1.1868267
-</code>
+```
 
 
-===== TMM normalization =====
+## TMM normalization
 
-<code>
+```
 # dump normalized count data
 > D.cpm.tmm <- cpm(D, normalized.lib.size=T)
 > write.table(D.cpm.tmm, file="cpm.tmm.txt", sep="\t", quote=F)
-</code>
+```
 
-===== Differential expression analysis =====
+## Differential expression analysis
 
-<code>
+```
 >D <- estimateCommonDisp(D)                # estimate common dispersion
 > D$common.dispersion
 [1] 0.05574236
@@ -235,80 +235,80 @@ L3     L   349357    1.1868267
 
 >de <- exactTest(D, pair=c("D", "L"))      # significance test to find differentially expressed genes
 >topTags(de)                               # view the most significant genes
-</code>
+```
 
-<code>
+```
 # dump DE analysis result
 > de.sorted <- topTags(de, n=nrow(de$table))
 > write.table(de.sorted$table, "de.txt", sep="\t", quote=F)
-</code>
+```
 
-===== Result evaluation =====
+## Result evaluation
 
 有意に発現変動している遺伝子はいくつあるのか。例えば、Lで高発現し (logFC > 0)、FDR < 0.01 の遺伝子の数は、以下で求められる。
 
-<code>
+```
 > sum(de.sorted$table$FDR<0.01 & de.sorted$table$logFC > 0)
-</code>
+```
 
 これに答えるためには、edgeRの command `decideTestsDGE`も便利。
 
-<code>
+```
 使い方例
 > summary(decideTestsDGE(de, p.value=0.05))
    [,1] 
 -1    49
 0  25903
 1    269
-</code>
+```
 
 plotSmear (edgeRに含まれるMA描画ツール) でMA plotを描いてみよう。
 
-<code>
+```
 de.names <- row.names(D[decideTestsDGE(de, p.value=0.01) !=0, ])
 plotSmear(D, de.tags=de.names)
-</code>
+```
 
 MDS plotを行なうと、ライブラリ間の発現パターンの類似性をおおざっぱにとらえることができる。
 
-<code>
+```
 plotMDS(D)
-</code>
+```
 
-====== Quick annotation of Trinity contigs using BLAST ======
+# Quick annotation of Trinity contigs using BLAST
 
 Trinityで得られたコンティグそれぞれがどのような遺伝子をコードしているだろうか？BLASTによる相同性検索はおおまかなアノテーションを行なうのに便利な手法である。ここでは、シロイヌナズナのタンパク質データベースを検索することにより、各コンティグがシロイヌナズナのどのタンパク質に対応するかを調べる。今回は、シロイヌナズナのシーケンスがqueryとなるので、シロイヌナズナのタンパク質データベースに対して検索をかけるとほぼ100％ヒットする。非モデル生物のde novo RNAseqでは、de novoアセンブリで得られたコンティグをqueryに、近縁種やモデル生物のタンパク質データベースや、nrデータベースに対して検索をかけることになる。 
 
-===== Build BLAST DB =====
+## Build BLAST DB
 
 国際コンソーシアムの運営するシロイヌナズナデータベース TAIRから、最新版のシロイヌナズナのタンパク質アミノ酸配列セットをダウンロードする。
 
 ダウンロード
-  * ftp://ftp.arabidopsis.org/home/tair/Genes/TAIR10_genome_release/TAIR10_blastsets/TAIR10_pep_20110103_representative_gene_model_updated
+* ftp://ftp.arabidopsis.org/home/tair/Genes/TAIR10_genome_release/TAIR10_blastsets/TAIR10_pep_20110103_representative_gene_model_updated
 
 （このファイルは、~/data/EX/practice2/Data/ ディレクトリにもコピーしておきました）。
 
 ダウンロードしたファイルを''TAIR10.pep''の名前に変更。
 
-<code>
+```
 $mv TAIR10_pep_20110103_representative_gene_model_updated TAIR10.pep
-</code>
+```
 
 BLAST DBをビルド。
-<code>
+```
 $ makeblastdb -in TAIR10.pep -dbtype prot -parse_seqids 
-</code>
+```
 
 （BLAST検索例）
 
-<code>
+```
 $ blastx -query Trinity.fasta -db TAIR10.pep -num_threads 8 -max_target_seqs 1 \
        -evalue 1.0e-8 -outfmt 6 > blastx_results.txt
-</code>
+```
 
 上の例では、トップヒットだけをテーブル形式で出力している。（参考のため結果ファイルをDataディレクトリに保存しておいた。）
 
-===== Compile results =====
+## Compile results
 
 
 model生物の場合、大半の遺伝子に詳細なアノテーションがついているので、それらの情報と紐づけするとさらに利便性は上がる。シロイヌナズナの場合、各遺伝子のfunctional annotationは以下のファイルにまとめられており、TAIRのウェブサイトからダウンロードすることができる。
@@ -319,9 +319,9 @@ model生物の場合、大半の遺伝子に詳細なアノテーションがつ
 
 使い方
 
-<code>
+```
 $ruby compile_results.rb > result_merged.txt
-</code>
+```
 
 結果をMS Excelで吟味しよう。 
 
