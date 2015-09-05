@@ -113,7 +113,8 @@ plotなどのグラフィックス関数には、様々な引数を与えるこ�
 以下のコマンドをテンプレートにして、col（色）, pch（点の形状）, cex（点の大きさ）, main（グラフのタイトル）, xlab|ylab （x軸やy軸のラベル）を変更して、変化を確認しよう。
 
 ```R
-> plot(log2(dat$m1)+1, log2(dat$h1)+1, col="DarkBlue", pch=16, cex=0.6, main="MA plot", xlab="m1", ylab="h1")
+> plot(log2(dat$m1)+1, log2(dat$h1)+1, col="DarkBlue", pch=16, cex=0.6, 
+       main="MA plot", xlab="m1", ylab="h1")
 ```
 
 150905-scatterplot
