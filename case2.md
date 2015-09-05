@@ -78,9 +78,14 @@ $cat *.fastq > left_all.fq
 
 Run Trinity
 (example)
-```
-$ ulimit -s unlimited
-$TRINITY_BASE/Trinity.pl  --JM  10G --seqType fq --single left_all.fq --CPU 8
+```sh
+# prepare input reads
+$ cat *.R1.fastq > left_all.fq
+$ cat *.R2.fastq > right_all.fq
+
+# Run Trinity
+$ Trinity --seqType fq --left left_all.fq --right right_all.fq 
+          --CPU 8 --max_memory 20G
 ```
 Result: ''Trinity.fasta''
 
@@ -161,6 +166,8 @@ $ express -o D3 Trinity.fasta D3.sam
 ## Prepare count matrix
 
 このあとの解析がしやすいように、サンプルごとに別のファイルに記録されているeXpressのカウントデータを、ひとつのファイルにまとめる。edgeRは、FPKMでなくカウントデータを入力としなければいけない。各、results.xprsファイルの、est_counts カラムを抜き出す。この作業にはやや煩雑なテキストデータ処理を要するので、筆者が用意したRubyスクリプト`merge_express_results.rb`を使って欲しい。
+
+[merge_express_results.rb](https://github.com/shujishigenobu/evo2014ngs/blob/master/scripts/merge_express_results.rb)
 
 ```
 (使い方)
@@ -281,7 +288,7 @@ Trinityで得られたコンティグそれぞれがどのような遺伝子を�
 
 ## Build BLAST DB
 
-国際コンソーシアムの運営するシロイヌナズナデータベース TAIRから、最新版のシロイヌナズナのタンパク質アミノ酸配列セットをダウンロードする。
+国際コンソーシアムの運営するシロイヌナズナデータベース TAIRから、シロイヌナズナのタンパク質アミノ酸配列セットをダウンロードする。
 
 ダウンロード
 * ftp://ftp.arabidopsis.org/home/tair/Genes/TAIR10_genome_release/TAIR10_blastsets/TAIR10_pep_20110103_representative_gene_model_updated
@@ -310,8 +317,7 @@ $ blastx -query Trinity.fasta -db TAIR10.pep -num_threads 8 -max_target_seqs 1 \
 
 ## Compile results
 
-
-model生物の場合、大半の遺伝子に詳細なアノテーションがついているので、それらの情報と紐づけするとさらに利便性は上がる。シロイヌナズナの場合、各遺伝子のfunctional annotationは以下のファイルにまとめられており、TAIRのウェブサイトからダウンロードすることができる。
+モデル生物の場合、大半の遺伝子に詳細なアノテーションがついているので、それらの情報と紐づけするとさらに利便性は上がる。シロイヌナズナの場合、各遺伝子のfunctional annotationは以下のファイルにまとめられており、TAIRのウェブサイトからダウンロードすることができる。
 
     ftp://ftp.arabidopsis.org/home/tair/Genes/TAIR10_genome_release/TAIR10_functional_descriptions
 
@@ -326,5 +332,5 @@ $ruby compile_results.rb > result_merged.txt
 結果をMS Excelで吟味しよう。 
 
 (例)
-<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/result_merged_xlsx_and_tmp.png" width="480">
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/result_merged_xlsx_and_tmp.png" width="300">
 
