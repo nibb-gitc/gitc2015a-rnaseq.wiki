@@ -332,5 +332,5 @@ $ruby compile_results.rb > result_merged.txt
 結果をMS Excelで吟味しよう。 
 
 (例)
-<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/result_merged_xlsx_and_tmp.png" width="300">
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/result_merged_xlsx_and_tmp.png" width="480">
 
