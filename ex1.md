@@ -9,12 +9,18 @@ Input reads (''~/data/EX/'' 以下にある）
 * C1_10k_Read1.fq
 * C2_10k_Read1.fq
 
-
 Reference
 
-* D. mel genome and annotation (Ensembl BDGP5.25) をiGenomes (http://tophat.cbcb.umd.edu/igenomes.html) からダウンロードする 
+* D. melanogaster genome and annotation (Ensembl BDGP5.25)
+
+Notes
+
+本来はD. melanogaster genome and annotation (Ensembl BDGP5.25) をiGenomes (http://tophat.cbcb.umd.edu/igenomes.html) からダウンロードする。
+
 * ftp://igenome:G3nom3s4u@ussd-ftp.illumina.com/Drosophila_melanogaster/Ensembl/BDGP5.25/Drosophila_melanogaster_Ensembl_BDGP5.25.tar.gz
-* ただ、ファイルサイズが比較的大きくダウンロードに時間がかかると思われる。演習用のMacに同じファイルが置いてある。 (''~/data/EX/'' 以下にある）
+
+ただ、ファイルサイズが比較的大きくダウンロードに時間がかかると思われる。演習用のMacに同じファイルが置いてある(''~/data/EX/'' 以下にある）ので、今回はそれを使って欲しい
+
 * Drosophila_melanogaster_Ensembl_BDGP5.25.tar.gz
 
 
@@ -26,23 +32,23 @@ Reference
 
 ex1 ディレクトリをつくり、以下の解析はその下で作業しよう。
 
-```
+```sh
 $ mkdir ex1
 $ cd ex1
 ```
 
 dataのコピー
-```
+```sh
 $ cp ~/data/EX/C1_10k_Read1.fq ./
 $ cp ~/data/EX/C2_10k_Read1.fq ./
 $ cp ~/data/EX/Drosophila_melanogaster_Ensembl_BDGP5.25.tar.gz ./
-  
 ```
+
 ### Sequence reads
 
 ''less'' などのコマンドで、 C1_10k_Read1.fq の内容を確認する。
 
-注）本番の解析では、リード数の確認、フォーマットの確認、クオリティの確認などを行う。必要であればアダプター配列の除去、低クオリティ部位のトリムも行う。
+注）本番の解析では、リード数の確認、フォーマットの確認、クオリティの確認などを行う。必要であればアダプター配列の除去、低クオリティ部位のトリムも行う。今回の演習ではスキップ。
 
 ### Reference sequence and annotation files
 
@@ -57,19 +63,19 @@ TopHatを実行。
 
 C1_10k_Read1.fq
 
-```
-$ tophat -p 4 -G genes.gtf  -o C1_tophat_out genome C1_10k_Read1.fq
+```sh
+$ tophat -p 4 -G genes.gtf  -o C1_tophat_out  genome  C1_10k_Read1.fq
 ```
 
 * ''gene.gtf'' はknown transcriptが記録されたgtfファイル。ファイルパスを指定すること。ダウンロードしたDrosophila_melanogaster_Ensembl_BDGP5.25　の中のどこかにあるので探してみよう。
 * ''genome'' にはbowtie2用のゲノムのインデックスファイルのbase nameを指定する。ダウンロードしたDrosophila_melanogaster_Ensembl_BDGP5.25　の中のどこかにあるので探してみよう。
 * -p は使うCPU coreを指定するオプション。使用するコンピュータのスペックに合わせて。
-* 発展・オススメ： --transcriptome-index　オプションは指定した方が良い。初回に作製したbowtie2 indexが2回目以降使い回せる。複数ライブラリを解析する際は大幅に時間の節約になる。
+* 発展： --transcriptome-index　オプションは指定した方が良い。初回に作製したbowtie2 indexが2回目以降使い回せる。複数ライブラリを解析する際は大幅に時間の節約になる。
 * [[http://133.48.62.157/wiki5/doku.php?id=git2015sopen:ex1#footer-1|実行例]]
 
 同様にC2_10k_Read1.fq をマッピング。
 
-```
+```sh
 $ tophat -p 4 -G genes.gtf  -o C2_tophat_out genome C2_10k_Read1.fq
 ```
 ## Inspect Results
