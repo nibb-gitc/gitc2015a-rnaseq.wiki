@@ -3,7 +3,7 @@
 
 de novo assembly and differential expression analysis
 
-updated: September 12, 2014
+updated: September 5, 2015
 
 Copyright: Shuji Shigenobu <shige@nibb.ac.jp> (NIBB)
 
@@ -326,5 +326,5 @@ $ruby compile_results.rb > result_merged.txt
 結果をMS Excelで吟味しよう。 
 
 (例)
-{{:git2014sopen:result_merged_xlsx_and_tmp.png?600|}}
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/result_merged_xlsx_and_tmp.png" width="480">
 
