@@ -26,7 +26,6 @@ ex2 ディレクトリをつくり、以下の解析はその下で作業しよ�
 
 ### Sequence reads
 
-
 ''less'' などのコマンドで、 シーケンスファイル（IlluminaReads1.fq）の内容を確認する。
 
 注）本番の解析では、リード数の確認、フォーマットの確認、クオリティの確認などを行う。必要であればアダプター配列の除去、低クオリティ部位のトリムも行う。
@@ -74,12 +73,14 @@ $  bowtie2 -p 4 -x RefSeq.MM9.cds.nr -U mouse_200k.left.fq -S out.sam
 
 コマンドを実行するとしばらくして、
 
+```
 200000 reads; of these:
   200000 (100.00%) were unpaired; of these:
     114740 (57.37%) aligned 0 times
     68238 (34.12%) aligned exactly 1 time
     17022 (8.51%) aligned >1 times
 42.63% overall alignment rate
+```
 
 のようなレポートが表示されて終了する。マッピング率など有用な情報なので、テキストファイルにコピー＆ペーストして保存しておくと良い。
 
@@ -91,7 +92,7 @@ out.sam の内容を確認しよう (''less, head, tail''など).最初の約2�
 
 ## SAM to BAM
 
-mapping結果を可視化したりカウントしたり、様々な下流解析を行うために、SAMファイルをsort済のBAMに変換する。そしてインデクシングする。SAM <=> BAM の変換は、NGS研究ではよく行う作業なので必ず身に付けること。
+mapping結果を可視化したりカウントしたり、様々な下流解析を行うために、SAMファイルをsort済のBAMに変換する。そしてインデクシングする。SAM <=> BAM の変換は、NGS解析ではよく行う作業なので必ず身に付けること。
 
 ```
 $ samtools view -bS out.sam > out.bam
@@ -102,18 +103,14 @@ $ samtools index out.sorted.bam
 ```
 
 
-## Count by transcript
+## (optional) Count by transcript
 
 samtoolsを使って、transcriptごとにカウントする簡易な方法を紹介する。
 
-amtoolsのサブコマンド idxstatsはreference sequenceのエントリー毎にマップされたリード数を集計する。今回は各シークエンスエントリーが各トランスクリプトに相当するので、これを利用するとtranscriptごとのカウント情報が得られる。
+amtoolsのサブコマンド idxstats　は　reference sequenceのエントリー毎にマップされたリード数を集計する。今回は各シークエンスエントリーが各トランスクリプトに相当するので、これを利用するとtranscriptごとのカウント情報が得られる。
 
 ```
 $ samtools idxstats out.sorted.bam
 ```
-
-（やや難）
-最もカウント数が多いのはどの遺伝子だろうか。''sort'' コマンドで手っ取り早く確認することが出来る。
-
 
 
