@@ -2,7 +2,7 @@
 
 arab2のデータを使い、2群間比較をedgeRで行う。
 
-edgeRは複雑なパッケージである。開発者が詳細のユーザーガイドやマニュアルを用意しているので、これらを活用して欲しい（リンクは下記参照）。
+edgeRは複雑なパッケージである。開発者が詳細のユーザーガイドやマニュアルを提供しているので、これらを活用して欲しい（リンクは下記参照）。
 
 ## Import library
 
@@ -121,8 +121,7 @@ plotSmear(D)
 > de.names <- row.names(dat[decideTestsDGE(de.tagwise, p.value=0.05) !=0, ])
 > plotSmear(D, de.tags=de.names)
 ```
-
-{{:git2013sopen:120311-plot9.png?300|}}
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/120311-plot9.png" width="300">
 
 ## Inspect DE result
 
