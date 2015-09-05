@@ -7,7 +7,7 @@
 * [[ex4]] -- MA plot
 * [[ex5]] -- edgeR
 * [[ex6]] -- clustering and PCA
-* [[ex7]] -- clustering and PCA
+* [[ex7]] -- clustering
 
 実戦演習
 * [[case1]] -- genome-based RNA-seq analysis (TopHat/Cufflinks workflow)
