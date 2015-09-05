@@ -23,9 +23,6 @@ Notes
 
 * Drosophila_melanogaster_Ensembl_BDGP5.25.tar.gz
 
-
-
-
 ## Setup
 
 ### Setup environment
@@ -61,16 +58,19 @@ Drosophila_melanogaster_Ensembl_BDGP5.25.tar.gz  を解凍する
 
 TopHatを実行。
 
-C1_10k_Read1.fq
+まず、C1_10k_Read1.fq　をマッピングしよう。
 
 ```sh
-$ tophat -p 4 -G genes.gtf  -o C1_tophat_out  genome  C1_10k_Read1.fq
+$ tophat -p 4 -G genes.gtf  -o C1_tophat_out  genome  read.fq
 ```
+上のコマンドが基本形（そのままコピペしても動かない）。genes.gtf, genome, read.fq の部分には適切なファイル名等をいれて実行しよう。以下を参考にしてほしい。
 
 * ''gene.gtf'' はknown transcriptが記録されたgtfファイル。ファイルパスを指定すること。ダウンロードしたDrosophila_melanogaster_Ensembl_BDGP5.25　の中のどこかにあるので探してみよう。
 * ''genome'' にはbowtie2用のゲノムのインデックスファイルのbase nameを指定する。ダウンロードしたDrosophila_melanogaster_Ensembl_BDGP5.25　の中のどこかにあるので探してみよう。
+* read.fq にはマッピングしたいシーケンスのファイルをfastqフォーマットで与える。
 * -p は使うCPU coreを指定するオプション。使用するコンピュータのスペックに合わせて。
 * 発展： --transcriptome-index　オプションは指定した方が良い。初回に作製したbowtie2 indexが2回目以降使い回せる。複数ライブラリを解析する際は大幅に時間の節約になる。今回は無視してよい。
+* tophatコマンドのオプションや引数について詳しく知りたいときは、tophat -h としてヘルプ画面を表示させる。
 * [解答](http://133.48.62.157/wiki5/doku.php?id=git2015sopen:ex1#footer-1) -- 自分で動かせるようになるまで見ない。
 
 同様にC2_10k_Read1.fq をマッピング。
