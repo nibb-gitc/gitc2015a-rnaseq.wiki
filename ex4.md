@@ -3,10 +3,11 @@
 MA plot は2グループの遺伝子発現を視覚化する便利な散布図である。マイクロアレイ解析でもRNAseq解析でも頻用される。
 
 [Definition of M & A]
-```
-M = log(intensityB / intensityA)       # log of the ratio = 発現量の比
-A = log(sqrt(intensityA * intensityB)) # intensity average of log intensity = 発現量の相乗平均
-```
+
+* M: log of the ratio = 発現量の比
+  * M = log(intensityB / intensityA)
+* A: intensity average of log intensity = 発現量の相乗平均
+  * A = log(sqrt(intensityA * intensityB)) 
 
 ''arab2.txt'' のデータでMA plotを書いてみよう。(ex3の手続きによってデータを変数datに読み込み済とする)
 
