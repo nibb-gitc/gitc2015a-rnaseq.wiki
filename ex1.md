@@ -125,6 +125,9 @@ $ samtools index accepted_hits.sorted.bam
 4. 適当な染色体の適当な場所を指定し、適当にズームアップする。（今回はX:830,000付近を見て欲しい）
 
 {{:git2013sopen:130307-igv.png?400|}}
+
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/130307-igv.png" width="480">
+
 X:830,000 近辺
 
 注：今回は練習のために、X:830,000　付近にマップされるリードのみを利用しているため、その他の領域ではマッピングはほとんど見られない。
