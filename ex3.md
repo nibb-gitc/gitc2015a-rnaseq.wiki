@@ -21,7 +21,7 @@
 
 ## Inspect table with R
 
-こんどはRでテーブルの確認とscatter plotを書いてみよう。
+R でテーブルの確認とscatter plotを書いてみよう。
 
 ### Data import
 
@@ -92,8 +92,8 @@ m1 as an example:
 ```
 > hist(log10(dat$m1 + 1), breaks="Scott")
 ```
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/120318-quartz1.png" width="240">
 
-{{:git2013sopen:120318-quartz1.png?200|}}
 ### Scatter plot
 
 Q5: m1 vs m2 をscatter plotで比較しよう。
@@ -106,6 +106,17 @@ Q5: m1 vs m2 をscatter plotで比較しよう。
 
 Q6: ほかのライブラリどうしもscatter plotを描いて比較しよう。
 
-コメント：plotなどのグラフィックス関数には、様々な引数を与えることによって非常に多くの描画パラメータを変更でき、グラフの見栄えを変更することが出来る。余裕があれば、plotの色、形、などを変更する練習をしてみると良いだろう。
+### Play with scatter plot
 
+plotなどのグラフィックス関数には、様々な引数を与えることによって非常に多くの描画パラメータを変更でき、グラフの見栄えを変更することが出来る。scatter plotの色、形、などを変更する練習をしてみよう。
+
+以下のコマンドをテンプレートにして、col（色）, pch（点の形状）, cex（点の大きさ）, main（グラフのタイトル）, xlab|ylab （x軸やy軸のラベル）を変更して、変化を確認しよう。
+
+```R
+> plot(log2(dat$m1)+1, log2(dat$h1)+1, col="DarkBlue", pch=16, cex=0.6, main="MA plot", xlab="m1", ylab="h1")
+```
+
+150905-scatterplot
+
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/150905-scatterplot.jpg" width="240">
 
