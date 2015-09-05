@@ -70,20 +70,21 @@ $ tophat -p 4 -G genes.gtf  -o C1_tophat_out  genome  C1_10k_Read1.fq
 * ''gene.gtf'' はknown transcriptが記録されたgtfファイル。ファイルパスを指定すること。ダウンロードしたDrosophila_melanogaster_Ensembl_BDGP5.25　の中のどこかにあるので探してみよう。
 * ''genome'' にはbowtie2用のゲノムのインデックスファイルのbase nameを指定する。ダウンロードしたDrosophila_melanogaster_Ensembl_BDGP5.25　の中のどこかにあるので探してみよう。
 * -p は使うCPU coreを指定するオプション。使用するコンピュータのスペックに合わせて。
-* 発展： --transcriptome-index　オプションは指定した方が良い。初回に作製したbowtie2 indexが2回目以降使い回せる。複数ライブラリを解析する際は大幅に時間の節約になる。
-* [[http://133.48.62.157/wiki5/doku.php?id=git2015sopen:ex1#footer-1|実行例]]
+* 発展： --transcriptome-index　オプションは指定した方が良い。初回に作製したbowtie2 indexが2回目以降使い回せる。複数ライブラリを解析する際は大幅に時間の節約になる。今回は無視してよい。
+* [解答](http://133.48.62.157/wiki5/doku.php?id=git2015sopen:ex1#footer-1) -- 自分で動かせるようになるまで見ない。
 
 同様にC2_10k_Read1.fq をマッピング。
 
 ```sh
 $ tophat -p 4 -G genes.gtf  -o C2_tophat_out genome C2_10k_Read1.fq
 ```
+
 ## Inspect Results
 
 
 計算が終わったら、どのようなファイルが生成されたか確認する。
 
-```
+```sh
 $ ls -l C1_tophat_out/
 total 1048
 -rw-r--r--  1 shige staff 1028268 Mar  6 23:10 accepted_hits.bam
@@ -96,7 +97,7 @@ drwxr-xr-x 17 shige staff     578 Mar  6 23:04 logs
 
 prep_reads.info の中身を''less''で確認しよう。
 
-accepted_hits.bam がアライメント結果だ。中身を''samtools''で確認しよう。
+accepted_hits.bam がアライメント結果である。中身を''samtools''で確認しよう。
 
 ```
 $ samtools view C1_tophat_out/accepted_hits.bam |less
@@ -128,10 +129,3 @@ X:830,000 近辺
 
 注：今回は練習のために、X:830,000　付近にマップされるリードのみを利用しているため、その他の領域ではマッピングはほとんど見られない。
 
-## 補足
-
-### Footer-1
-
-```
-tophat -p 4 -G Drosophila_melanogaster/Ensembl/BDGP5.25/Annotation/Genes/genes.gtf -o C1_tophat_out Drosophila_melanogaster/Ensembl/BDGP5.25/Sequence/Bowtie2Index/genome  C1_10k_Read1.fq
-```
