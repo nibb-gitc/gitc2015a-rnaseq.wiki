@@ -117,7 +117,5 @@ plotなどのグラフィックス関数には、様々な引数を与えるこ�
        main="MA plot", xlab="m1", ylab="h1")
 ```
 
-150905-scatterplot
-
 <img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/150905-scatterplot.jpg" width="240">
 
