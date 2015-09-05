@@ -13,7 +13,8 @@ library(dendextend)
 library(dendextendRcpp)
 library(gplots)
 
-inputMatrix   <- read.delim("~/data/MS/Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_small.txt", header=TRUE, row.name=1)
+inputMatrix <- read.delim("~/data/MS/Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_small.txt", 
+               header=TRUE, row.name=1)
 heatmapColors <- colorpanel(10, low="blue", mid="white", high="orange")
 ```
 ### 実行
@@ -24,7 +25,8 @@ heatmap.2(as.matrix(inputMatrix),
           scale="none",           # 発現量比のスケーリング無し
           trace="none",           # heatmap.2デフォルトのトレースをキャンセル
           # ヒートマップのマス目設定
-          sepcolor="black", colsep=0:ncol(inputMatrix), rowsep=0:nrow(inputMatrix), sepwidth=c(0.01, 0.01), 
+          sepcolor="black", colsep=0:ncol(inputMatrix), rowsep=0:nrow(inputMatrix),
+          sepwidth=c(0.01, 0.01), 
           density.info="none",    # ヒストグラム
           col=heatmapColors,
           cexRow=(0.2 + 1/log10(nrow(inputMatrix)))/3*2,
@@ -72,7 +74,11 @@ colClusters <- hclust(as.dist(cosine.table(as.matrix((inputMatrix)))))
 ```
 #### 4. ヒートマップを描く。Rowv, Colv引数にはas.dendrogram関数を介して上記クラスタリング結果を渡す。
 ``` R
-heatmap.2(as.matrix(inputMatrix), Rowv=as.dendrogram(rowClusters), Colv=as.dendrogram(colClusters), scale="none", trace="none", sepcolor="black", colsep=0:ncol(inputMatrix), rowsep=0:nrow(inputMatrix), sepwidth=c(0.01, 0.01), density.info="none", col=heatmapColors, cexRow=(0.2 + 1/log10(nrow(inputMatrix)))/3*2, RowSideColors=ifelse(rownames(inputMatrix)=="At2g14610", "magenta", "grey"))
+heatmap.2(as.matrix(inputMatrix), Rowv=as.dendrogram(rowClusters), Colv=as.dendrogram(colClusters), 
+scale="none", trace="none", sepcolor="black", colsep=0:ncol(inputMatrix), rowsep=0:nrow(inputMatrix), 
+sepwidth=c(0.01, 0.01), density.info="none", col=heatmapColors, 
+cexRow=(0.2 + 1/log10(nrow(inputMatrix)))/3*2, 
+RowSideColors=ifelse(rownames(inputMatrix)=="At2g14610", "magenta", "grey"))
 ```
 #### 5. ユークリッド距離、コサイン係数を使ったクラスタリング結果の違いをdendextendパッケージに含まれる関数を使って可視化する。
 ``` R
@@ -80,7 +86,8 @@ rowClusters1 <- as.dendrogram(hclust(as.dist(dist(as.matrix((inputMatrix))))))
 rowClusters2 <- as.dendrogram(hclust(as.dist(cosine.table(as.matrix(t(inputMatrix))))))
 rowDendrogramList <- dendlist(rowClusters1, rowClusters2)
 png("tanglegram_row.png", width=480*4, height=480*2, res=200)
-tanglegram(rowDendrogramList, common_subtrees_color_branches = TRUE, columns_width= c(10,3,10), lab.cex=0.6, lwd=2, main_left="Euclidian", main_right="Cosine")
+tanglegram(rowDendrogramList, common_subtrees_color_branches = TRUE, 
+columns_width= c(10,3,10), lab.cex=0.6, lwd=2, main_left="Euclidian", main_right="Cosine")
 dev.off()
 ```
 
