@@ -1,4 +1,4 @@
-# Transcript-based RNA-seq pipeline
+# Case study 2: Transcript-based RNA-seq pipeline
 
 
 de novo assembly and differential expression analysis
