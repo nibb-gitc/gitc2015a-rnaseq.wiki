@@ -126,11 +126,12 @@ plotSmear(D)
 ## Inspect DE result
 
 example: fold-change > 10を抽出・カウント
-```
-detab <- tmp$table
-## get fold-change > 10
-detab[detab$logFC > log2(10),]
-nrow(detab[detab$logFC > log2(10),])
+
+```R
+> detab <- tmp$table
+# get fold-change > 10
+> detab[detab$logFC > log2(10),]
+> nrow(detab[detab$logFC > log2(10),])
 ```
 
 example: FC > 5 AND FDR < 0.01
