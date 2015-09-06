@@ -1,6 +1,6 @@
 # ex3: Count data import and scatter plot
 
-''arab2.txt''は、6 libraries (2 groups x 3 biological replicates) のシロイヌナズナRNA-seqのデータである。すでにマッピング済みで遺伝子毎のリードカウントがタブ区切りテキストとして提供されている。このexerciseでは、テーブルの中身を確認する基本テクニックを練習する。
+''arab2.txt''は、6 libraries (2 groups x 3 biological replicates) のシロイヌナズナRNA-seqのデータである。すでにマッピング済みで遺伝子毎のリードカウントがタブ区切りテキストとして提供されている。このexerciseでは、テーブルの中身を確認しデータの概要を把握する基本テクニックを習得する。
 
 ## Data
 
@@ -25,7 +25,7 @@ R でテーブルの確認とscatter plotを書いてみよう。
 
 ### Data import
 
-```
+```R
 > dat <- read.delim("arab2.txt", row.names=1, head=T)  # read tab-delimited text
 > head(dat)
           m1 m2 m3 h1 h2 h3
@@ -39,7 +39,7 @@ AT1G01060  0 15  2  0 21  8
 
 ### Inspect table
 
-```
+```R
 > dim(dat)
 [1] 26221     6
 ```
@@ -55,7 +55,7 @@ Q2：また、その結果得られた、26221 と 6　は何を意味します�
 Q3: それぞれのライブラリのリードカウント合計を求めなさい。
 
 例としてm1カラムの合計を計算する。
-```
+```R
 > sum(dat$m1)  
 [1] 1902032
 ```
@@ -64,15 +64,13 @@ Q3: それぞれのライブラリのリードカウント合計を求めなさ�
 
 Q4 (やや難): 約2万5千遺伝子にはカウント０のものから非常にたくさんのカウントをもつものがある。カウントの、i)最大値、最小値、平均値、中央値はいくつか調べよう。ii) ヒストグラムを書きなさい。
 
-m1 as an example:
+m1 を例に実行例を示す。
 
-```
-> dim(dat)
-[1] 26221     6
+i) 最大値、最小値、平均値、中央値
+
+```R
 > sum(dat$m1)
 [1] 1902032
-> sum(dat$m3)
-[1] 3259705
 > max(dat$m1)
 [1] 61791
 > min(dat$m1)
@@ -83,13 +81,15 @@ m1 as an example:
 [1] 9
 ```
 
-コメント：ただ計算するだけでなく、これらの基礎統計量を見て、カウントデータの分布にどのような特徴があるか考えることが大切です。
+ii) ヒストグラム
 
-```
+```R
 > hist(dat$m1)
 ```
-しかし、あんまり特徴がつかめないので、、、
-```
+
+しかし、このグラフではあまり特徴がつかめないと思う。対数をとってみよう。
+
+```R
 > hist(log10(dat$m1 + 1), breaks="Scott")
 ```
 <img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/120318-quartz1.png" width="240">
@@ -98,7 +98,7 @@ m1 as an example:
 
 Q5: m1 vs m2 をscatter plotで比較しよう。
 
-```
+```R
 > plot(dat$m1 + 1, dat$m2 + 1, log="xy")
 ```
 
