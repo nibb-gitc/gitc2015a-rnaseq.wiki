@@ -120,11 +120,9 @@ $ samtools index accepted_hits.sorted.bam
 
 2. 左上のプルダウンメニューからDrosophila melanogaster のゲノムを選ぶ。(実は今回使っているリファレンスと同一のバージョンのD. melanogaster のゲノムデータではないが今回の練習ではr5.33を選んで問題はない)
 
-3.メニュー　File > Load from File ... => accepted_hits.sorted.bam を選択
+3. メニュー　File > Load from File ... => accepted_hits.sorted.bam を選択
 
 4. 適当な染色体の適当な場所を指定し、適当にズームアップする。（今回はX:830,000付近を見て欲しい）
-
-{{:git2013sopen:130307-igv.png?400|}}
 
 <img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/130307-igv.png" width="480">
 
