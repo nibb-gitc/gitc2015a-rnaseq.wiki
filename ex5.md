@@ -1,18 +1,18 @@
-# ex5: edgeR
+# ex5: Differential expression analysis with edgeR
 
-arab2のデータを使い、2群間比較をedgeRで行う。
+arab2データの遺伝子発現の2群間比較を、edgeRで行う。
 
 edgeRは複雑なパッケージである。開発者が詳細のユーザーガイドやマニュアルを提供しているので、これらを活用して欲しい（リンクは下記参照）。
 
 ## Import library
 
-```
-library(edgeR)
+```R
+> library(edgeR)
 ```
 
 ## Import data
 
-```
+```R
 > dat <- read.delim("arab2.txt", row.names=1)
 
 # ... dat中身の確認作業 ...
@@ -20,7 +20,7 @@ library(edgeR)
 
 2グループ、各3繰り返し実験、という実験デザインを定義する。
 
-```
+```R
 > grp <- c("M", "M", "M", "H", "H", "H")
 > grp
 [1] "M" "M" "M" "H" "H" "H"
@@ -28,7 +28,7 @@ library(edgeR)
 
 edgeRのDGEList関数でカウントデータを読み込む。
 
-```
+```R
 > D <- DGEList(dat, group=grp)
 > head(D)
 ...
@@ -39,13 +39,13 @@ edgeRのDGEList関数でカウントデータを読み込む。
 
 TMM法で、ノーマライズする。calcNormFactorsを使う。
 
-```
+```R
 > D <-calcNormFactors(D, method="TMM")
 ```
 
 計算結果の確認
 
-```
+```R
 > D$samples
    group lib.size norm.factors
 m1     M  1902032    1.0399197
@@ -74,13 +74,13 @@ estimate dispersion
 
 DE test
 
-```
+```R
 > de.tagwise <- exactTest(D, pair=c("M", "H"))
 ```
 
 Multiple comparison correction and View results
 
-```
+```R
 > topTags(de.tagwise)
 Comparison of groups:  H-M 
              logFC    logCPM       PValue          FDR
@@ -98,26 +98,27 @@ AT2G39530 4.366709  6.710299 9.364131e-17 2.455369e-13
 
 Dump the table into a text file
 
-```
+```R
 > write.table(de.tagwise$table, "de.tagwise.txt", sep="\t", quote=F)
 ```
-or
-```
+もしくは、
+```R
 > tmp <- topTags(de.tagwise, n=nrow(de.tagwise$table))
 > write.table(tmp$table, "de.tagwise2.txt", sep="\t", quote=F)
 ```
+後者はFDRの値も出力される。
 
 MA plot
 
 edgeR提供のplotSmear関数を使うと便利。
 
-```
+```R
 plotSmear(D)
 ```
 
-有意に発現差のある遺伝子を赤で表示することもできる。
+有意に発現差のある遺伝子を赤色でハイライトすることもできる。
 
-```
+```R
 > de.names <- row.names(dat[decideTestsDGE(de.tagwise, p.value=0.05) !=0, ])
 > plotSmear(D, de.tags=de.names)
 ```
@@ -135,13 +136,13 @@ example: fold-change > 10を抽出・カウント
 ```
 
 example: FC > 5 AND FDR < 0.01
-```
+```R
 > detab[(detab$logFC > log2(2)  & detab$FDR < 0.05), ]
 ```
 
 edgeRに組み込まれている''decideTestDGE''関数も便利。
 
-```
+```R
 > summary(decideTestsDGE(de.tagwise, p.value=0.05))
    [,1] 
 -1    49
