@@ -39,6 +39,8 @@
 NGS Informatics
 * [samtools] (http://samtools.sourceforge.net/)
 * [bowtie2] (http://bowtie-bio.sourceforge.net/bowtie2/index.shtml/)
+* [RSEM] (http://deweylab.biostat.wisc.edu/rsem/)
+* [eXpress] (http://bio.math.berkeley.edu/eXpress/overview.html)
 * [tophat2] (https://ccb.jhu.edu/software/tophat/index.shtml)
 * [cufflinks] (http://cole-trapnell-lab.github.io/cufflinks/)
 * [bedtools] (http://code.google.com/p/bedtools/)
