@@ -40,7 +40,7 @@ NGS Informatics
 * [samtools] (http://samtools.sourceforge.net/)
 * [bowtie2] (http://bowtie-bio.sourceforge.net/bowtie2/index.shtml/)
 * [tophat2] (https://ccb.jhu.edu/software/tophat/index.shtml)
-* [cufflinks] (http://cufflinks.cbcb.umd.edu/)
+* [cufflinks] (http://cole-trapnell-lab.github.io/cufflinks/)
 * [bedtools] (http://code.google.com/p/bedtools/)
 * [IGV] (http://www.broadinstitute.org/software/igv/)
 * [JBrowse] (http://jbrowse.org/)
