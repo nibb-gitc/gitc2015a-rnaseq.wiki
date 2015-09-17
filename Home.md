@@ -17,12 +17,12 @@
 
 ### 講義資料
 
-* [講義テキスト（PDF完全版）](https://github.com/nibb-gitc/gitc2015a-rnaseq/blob/master/textbook/Textbook_Combined.pdf)
-* [練習問題集（PDF完全版）](https://github.com/nibb-gitc/gitc2015a-rnaseq/blob/master/textbook/Practice.pdf)
+* [講義テキスト（PDF完全版）](https://github.com/nibb-gitc/gitc2015a-rnaseq/raw/master/textbook/Practice.pdf)
+* [練習問題集（PDF完全版）](https://github.com/nibb-gitc/gitc2015a-rnaseq/raw/master/textbook/Practice.pdf)
 
 以下の補足資料は環境を整える際に参考になるでしょう。
 
-* [Mac UNIX環境構築ガイド](https://github.com/nibb-gitc/gitc2015a-rnaseq/blob/master/textbook/gitc201502_unix_mac.pdf)
+* [Mac UNIX環境構築ガイド](https://github.com/nibb-gitc/gitc2015a-rnaseq/raw/master/textbook/gitc201502_unix_mac.pdf)
 
 
 講義資料の著作権は基生研に帰属します。無断転載や営利使用を禁止します。引用等のお問い合わせは重信准教授まで (shige@nibb.ac.jp) 
